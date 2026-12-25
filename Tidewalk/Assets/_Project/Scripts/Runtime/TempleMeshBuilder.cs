@@ -212,43 +212,286 @@ namespace Tidewalk.Runtime
         }
 
         /// <summary>
-        /// Monumental temple arch frame resting on local y = 0.
+        /// Sacred curved Moorish/temple Goal Arch with circular stepped dais, twin fluted octagonal
+        /// columns, true curved semi-circular arch vault, keystone, dome cupola, and finial spire.
+        /// Rests cleanly on local y = 0.
         /// </summary>
         public static Mesh BuildGoalArchMesh()
         {
             var b = new Builder();
-            // Threshold step
-            b.AddBox(new Vector3(0f, 0.05f, 0f), new Vector3(0.86f, 0.10f, 0.62f),
-                Color.white, new Color(0.94f, 0.92f, 0.96f), new Color(0.85f, 0.84f, 0.90f));
-            // Left and right jamb columns
-            b.AddBox(new Vector3(-0.31f, 0.62f, 0f), new Vector3(0.20f, 1.06f, 0.36f),
-                Color.white, new Color(0.96f, 0.94f, 0.98f), new Color(0.85f, 0.84f, 0.90f));
-            b.AddBox(new Vector3(0.31f, 0.62f, 0f), new Vector3(0.20f, 1.06f, 0.36f),
-                Color.white, new Color(0.96f, 0.94f, 0.98f), new Color(0.85f, 0.84f, 0.90f));
-            // Stepped arch lintel crown
-            b.AddBox(new Vector3(0f, 1.24f, 0f), new Vector3(0.94f, 0.20f, 0.44f),
-                Color.white, new Color(0.98f, 0.96f, 0.99f), new Color(0.88f, 0.86f, 0.92f));
-            b.AddBox(new Vector3(0f, 1.44f, 0f), new Vector3(0.68f, 0.20f, 0.36f),
-                Color.white, new Color(0.96f, 0.95f, 0.98f), new Color(0.86f, 0.84f, 0.90f));
-            // Crown spire finial
-            b.AddCylinder(new Vector3(0f, 1.72f, 0f), 0.14f, 0.01f, 0.38f, 6,
-                Color.white, new Color(0.98f, 0.96f, 1.0f));
+
+            // Stepped circular marble dais platform
+            b.AddCylinder(new Vector3(0f, 0.03f, 0f), 0.48f, 0.46f, 0.06f, 16,
+                Color.white, new Color(0.92f, 0.90f, 0.96f));
+            b.AddCylinder(new Vector3(0f, 0.075f, 0f), 0.40f, 0.39f, 0.035f, 16,
+                new Color(1.0f, 0.98f, 0.96f), new Color(0.90f, 0.87f, 0.94f));
+
+            // Twin slender fluted octagonal columns with plinth bases and stepped capitals
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float cx = side * 0.27f;
+                // Plinth base
+                b.AddBox(new Vector3(cx, 0.14f, 0f), new Vector3(0.18f, 0.10f, 0.24f),
+                    Color.white, new Color(0.95f, 0.92f, 0.97f), new Color(0.84f, 0.82f, 0.90f));
+                // Slender column shaft
+                b.AddCylinder(new Vector3(cx, 0.52f, 0f), 0.072f, 0.066f, 0.68f, 8,
+                    Color.white, new Color(0.96f, 0.94f, 0.98f));
+                // Stepped capital collar
+                b.AddBox(new Vector3(cx, 0.89f, 0f), new Vector3(0.18f, 0.07f, 0.23f),
+                    Color.white, new Color(0.98f, 0.96f, 0.99f), new Color(0.86f, 0.84f, 0.92f));
+            }
+
+            // True curved semi-circular arch vault (14 sculpted wedge voussoirs!)
+            int segs = 14;
+            float archCenterY = 0.92f;
+            float innerR = 0.205f;
+            float outerR = 0.355f;
+            float halfDepth = 0.115f;
+
+            for (int i = 0; i < segs; i++)
+            {
+                float a0 = Mathf.PI * (i / (float)segs);
+                float a1 = Mathf.PI * ((i + 1) / (float)segs);
+                bool isKeystone = (i == segs / 2 - 1 || i == segs / 2);
+                float oR = isKeystone ? outerR + 0.035f : outerR;
+                float hd = isKeystone ? halfDepth + 0.02f : halfDepth;
+
+                Vector3 i0F = new Vector3(Mathf.Cos(a0) * innerR, archCenterY + Mathf.Sin(a0) * innerR, -hd);
+                Vector3 i1F = new Vector3(Mathf.Cos(a1) * innerR, archCenterY + Mathf.Sin(a1) * innerR, -hd);
+                Vector3 o0F = new Vector3(Mathf.Cos(a0) * oR, archCenterY + Mathf.Sin(a0) * oR, -hd);
+                Vector3 o1F = new Vector3(Mathf.Cos(a1) * oR, archCenterY + Mathf.Sin(a1) * oR, -hd);
+
+                Vector3 i0B = new Vector3(i0F.x, i0F.y, hd);
+                Vector3 i1B = new Vector3(i1F.x, i1F.y, hd);
+                Vector3 o0B = new Vector3(o0F.x, o0F.y, hd);
+                Vector3 o1B = new Vector3(o1F.x, o1F.y, hd);
+
+                Color faceCol = isKeystone ? Color.white : new Color(0.97f, 0.95f, 0.99f);
+                Color outerCol = new Color(0.99f, 0.97f, 1.0f);
+                Color soffitCol = new Color(0.86f, 0.83f, 0.92f);
+
+                // Front face (faces camera -Z)
+                b.AddQuad(i0F, i1F, o1F, o0F, faceCol);
+                // Back face (faces +Z)
+                b.AddQuad(o0B, o1B, i1B, i0B, faceCol * 0.95f);
+                // Outer rim (outward normal)
+                b.AddQuad(o0F, o1F, o1B, o0B, outerCol);
+                // Inner arch soffit (inward toward portal)
+                b.AddQuad(i0B, i1B, i1F, i0F, soffitCol);
+            }
+
+            // Sculpted small lotus cupola dome resting gracefully atop the arch crown
+            float domeBaseY = archCenterY + outerR + 0.02f;
+            b.AddCylinder(new Vector3(0f, domeBaseY + 0.04f, 0f), 0.14f, 0.11f, 0.08f, 12,
+                Color.white, new Color(0.96f, 0.93f, 0.98f));
+            b.AddCylinder(new Vector3(0f, domeBaseY + 0.12f, 0f), 0.115f, 0.055f, 0.09f, 12,
+                Color.white, new Color(0.99f, 0.97f, 1.0f));
+
+            // Twin flanking low courtyard brazier pedestals
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float bx = side * 0.37f;
+                b.AddCylinder(new Vector3(bx, 0.14f, -0.22f), 0.055f, 0.042f, 0.14f, 8,
+                    Color.white, new Color(0.92f, 0.89f, 0.95f));
+                b.AddCylinder(new Vector3(bx, 0.225f, -0.22f), 0.048f, 0.068f, 0.04f, 8,
+                    Color.white, new Color(0.96f, 0.93f, 0.98f));
+            }
+
             return b.ToMesh("Tidewalk_GoalArch");
         }
 
         /// <summary>
-        /// Simple stylized Monument-Valley traveler figure in an ivory robe (feet at local y = 0).
+        /// Exact curved semi-circular portal veil fitting cleanly inside the GoalArch opening.
+        /// </summary>
+        public static Mesh BuildGoalPortalMesh()
+        {
+            var mesh = new Mesh { name = "Tidewalk_GoalPortal" };
+            var verts = new List<Vector3>(36);
+            var norms = new List<Vector3>(36);
+            var uvs = new List<Vector2>(36);
+            var tris = new List<int>(64);
+
+            float r = 0.215f;
+            float baseY = 0.09f;
+            float archY = 0.92f;
+            int arcSegs = 14;
+
+            // Rectangular lower portal
+            verts.Add(new Vector3(-r, baseY, 0f)); uvs.Add(new Vector2(0f, 0f)); norms.Add(Vector3.back);
+            verts.Add(new Vector3( r, baseY, 0f)); uvs.Add(new Vector2(1f, 0f)); norms.Add(Vector3.back);
+            verts.Add(new Vector3( r, archY, 0f)); uvs.Add(new Vector2(1f, 0.78f)); norms.Add(Vector3.back);
+            verts.Add(new Vector3(-r, archY, 0f)); uvs.Add(new Vector2(0f, 0.78f)); norms.Add(Vector3.back);
+            tris.Add(0); tris.Add(3); tris.Add(2);
+            tris.Add(0); tris.Add(2); tris.Add(1);
+
+            // Curved upper arch fan
+            int centerIdx = verts.Count;
+            verts.Add(new Vector3(0f, archY, 0f)); uvs.Add(new Vector2(0.5f, 0.78f)); norms.Add(Vector3.back);
+            for (int i = 0; i <= arcSegs; i++)
+            {
+                float a = Mathf.PI * (i / (float)arcSegs);
+                float px = Mathf.Cos(a) * r;
+                float py = archY + Mathf.Sin(a) * r;
+                verts.Add(new Vector3(px, py, 0f));
+                uvs.Add(new Vector2(0.5f + Mathf.Cos(a) * 0.5f, 0.78f + Mathf.Sin(a) * 0.22f));
+                norms.Add(Vector3.back);
+            }
+            for (int i = 0; i < arcSegs; i++)
+            {
+                tris.Add(centerIdx);
+                tris.Add(centerIdx + 1 + i + 1);
+                tris.Add(centerIdx + 1 + i);
+            }
+
+            mesh.SetVertices(verts);
+            mesh.SetNormals(norms);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(tris, 0);
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
+        /// <summary>
+        /// Thin delicate golden sacred halo ring rotating slowly behind the Goal Arch crown (double-sided).
+        /// </summary>
+        public static Mesh BuildGoalHaloMesh(float radius = 0.48f, float thickness = 0.025f, int segs = 32)
+        {
+            var b = new Builder();
+            for (int i = 0; i < segs; i++)
+            {
+                float a0 = (i / (float)segs) * Mathf.PI * 2f;
+                float a1 = ((i + 1) / (float)segs) * Mathf.PI * 2f;
+                float rIn = radius - thickness;
+                float rOut = radius + thickness;
+
+                Vector3 i0 = new Vector3(Mathf.Cos(a0) * rIn, Mathf.Sin(a0) * rIn, 0f);
+                Vector3 i1 = new Vector3(Mathf.Cos(a1) * rIn, Mathf.Sin(a1) * rIn, 0f);
+                Vector3 o0 = new Vector3(Mathf.Cos(a0) * rOut, Mathf.Sin(a0) * rOut, 0f);
+                Vector3 o1 = new Vector3(Mathf.Cos(a1) * rOut, Mathf.Sin(a1) * rOut, 0f);
+                // Front face (-Z toward camera) and back face (+Z)
+                b.AddQuad(i0, i1, o1, o0, Color.white);
+                b.AddQuad(o0, o1, i1, i0, new Color(0.95f, 0.92f, 0.88f));
+            }
+            return b.ToMesh("Tidewalk_GoalHalo");
+        }
+
+        /// <summary>
+        /// Slender golden spire finial crowning the Goal cupola dome.
+        /// </summary>
+        public static Mesh BuildGoalSpireMesh()
+        {
+            var b = new Builder();
+            b.AddCylinder(new Vector3(0f, 0.04f, 0f), 0.048f, 0.024f, 0.08f, 8, Color.white, Color.white);
+            b.AddCylinder(new Vector3(0f, 0.16f, 0f), 0.028f, 0.004f, 0.18f, 8, Color.white, Color.white);
+            return b.ToMesh("Tidewalk_GoalSpire");
+        }
+
+        /// <summary>
+        /// Graceful flared pleated cloak/robe for the pilgrim traveler (feet at local y = 0).
+        /// Replaces the old plain cone silhouette with flowing Monument-Valley × Journey elegance.
         /// </summary>
         public static Mesh BuildTravelerRobeMesh()
         {
             var b = new Builder();
-            // Lower flowing robe cone
-            b.AddCylinder(new Vector3(0f, 0.25f, 0f), 0.175f, 0.088f, 0.50f, 10,
-                Color.white, new Color(0.96f, 0.94f, 0.90f));
-            // Soft capelet / shoulder mantle
-            b.AddCylinder(new Vector3(0f, 0.44f, 0f), 0.125f, 0.075f, 0.14f, 10,
-                new Color(1.0f, 0.97f, 0.92f), new Color(0.93f, 0.88f, 0.82f));
+            int sides = 16;
+            float[] ys = { 0.01f, 0.18f, 0.36f, 0.50f };
+            float[] rs = { 0.205f, 0.150f, 0.108f, 0.068f };
+
+            for (int ring = 0; ring < ys.Length - 1; ring++)
+            {
+                float y0 = ys[ring];
+                float y1 = ys[ring + 1];
+                float r0 = rs[ring];
+                float r1 = rs[ring + 1];
+                Color colA = Color.Lerp(new Color(0.84f, 0.80f, 0.78f), Color.white, ring / 2.2f);
+
+                for (int i = 0; i < sides; i++)
+                {
+                    float a0 = (i / (float)sides) * Mathf.PI * 2f;
+                    float a1 = ((i + 1) / (float)sides) * Mathf.PI * 2f;
+                    // Gentle vertical cloth pleats
+                    float pleat0 = 1f + Mathf.Cos(a0 * 4f) * (ring == 0 ? 0.08f : 0.03f);
+                    float pleat1 = 1f + Mathf.Cos(a1 * 4f) * (ring == 0 ? 0.08f : 0.03f);
+
+                    Vector3 b0 = new Vector3(Mathf.Cos(a0) * r0 * pleat0, y0, Mathf.Sin(a0) * r0 * pleat0);
+                    Vector3 b1 = new Vector3(Mathf.Cos(a1) * r0 * pleat1, y0, Mathf.Sin(a1) * r0 * pleat1);
+                    Vector3 t0 = new Vector3(Mathf.Cos(a0) * r1, y1, Mathf.Sin(a0) * r1);
+                    Vector3 t1 = new Vector3(Mathf.Cos(a1) * r1, y1, Mathf.Sin(a1) * r1);
+                    b.AddQuad(b0, t0, t1, b1, colA);
+                }
+            }
+
             return b.ToMesh("Tidewalk_TravelerRobe");
+        }
+
+        /// <summary>
+        /// Sculpted pilgrim shoulder mantle/shawl with graceful curved drapery (leaves ivory skirt visible).
+        /// </summary>
+        public static Mesh BuildTravelerCapeMesh()
+        {
+            var b = new Builder();
+            int sides = 16;
+            float[] ys = { 0.36f, 0.455f, 0.53f };
+            float[] rs = { 0.165f, 0.140f, 0.078f };
+
+            for (int ring = 0; ring < ys.Length - 1; ring++)
+            {
+                float y0 = ys[ring];
+                float y1 = ys[ring + 1];
+                float r0 = rs[ring];
+                float r1 = rs[ring + 1];
+                Color col = Color.Lerp(new Color(0.90f, 0.82f, 0.80f), Color.white, ring * 0.6f);
+
+                for (int i = 0; i < sides; i++)
+                {
+                    float a0 = (i / (float)sides) * Mathf.PI * 2f;
+                    float a1 = ((i + 1) / (float)sides) * Mathf.PI * 2f;
+                    // Graceful longer drape sweeping across the back (-Z) while showing white robe in front
+                    float drop0 = (ring == 0) ? Mathf.Max(0f, -Mathf.Sin(a0)) * -0.10f : 0f;
+                    float drop1 = (ring == 0) ? Mathf.Max(0f, -Mathf.Sin(a1)) * -0.10f : 0f;
+                    float rise0 = (ring == 0) ? Mathf.Max(0f, Mathf.Sin(a0)) * 0.06f : 0f;
+                    float rise1 = (ring == 0) ? Mathf.Max(0f, Mathf.Sin(a1)) * 0.06f : 0f;
+
+                    Vector3 b0 = new Vector3(Mathf.Cos(a0) * r0, y0 + drop0 + rise0, Mathf.Sin(a0) * r0);
+                    Vector3 b1 = new Vector3(Mathf.Cos(a1) * r0, y0 + drop1 + rise1, Mathf.Sin(a1) * r0);
+                    Vector3 t0 = new Vector3(Mathf.Cos(a0) * r1, y1, Mathf.Sin(a0) * r1);
+                    Vector3 t1 = new Vector3(Mathf.Cos(a1) * r1, y1, Mathf.Sin(a1) * r1);
+                    b.AddQuad(b0, t0, t1, b1, col);
+                }
+            }
+
+            return b.ToMesh("Tidewalk_TravelerCape");
+        }
+
+        /// <summary>
+        /// Iconic wide-brimmed gently curved conical pilgrim hat (classic serene traveler silhouette).
+        /// </summary>
+        public static Mesh BuildTravelerHatMesh()
+        {
+            var b = new Builder();
+            // Wide gentle sun-brim
+            b.AddCylinder(new Vector3(0f, 0.01f, 0f), 0.215f, 0.140f, 0.042f, 16,
+                Color.white, new Color(0.95f, 0.92f, 0.90f));
+            // Curved tapered crown
+            b.AddCylinder(new Vector3(0f, 0.075f, 0f), 0.140f, 0.062f, 0.098f, 14,
+                Color.white, new Color(0.98f, 0.95f, 0.92f));
+            // Graceful peaked tip tilted subtly backward
+            b.AddCylinder(new Vector3(0f, 0.165f, -0.022f), 0.062f, 0.008f, 0.100f, 12,
+                Color.white, Color.white);
+            return b.ToMesh("Tidewalk_TravelerHat");
+        }
+
+        /// <summary>
+        /// Flowing silk scarf ribbon tail that sways softly behind the traveler.
+        /// </summary>
+        public static Mesh BuildTravelerScarfTailMesh()
+        {
+            var b = new Builder();
+            b.AddBox(new Vector3(0f, -0.06f, -0.08f), new Vector3(0.085f, 0.025f, 0.16f),
+                Color.white, new Color(0.95f, 0.88f, 0.88f), new Color(0.84f, 0.76f, 0.78f));
+            b.AddBox(new Vector3(0.02f, -0.14f, -0.19f), new Vector3(0.065f, 0.022f, 0.15f),
+                new Color(0.96f, 0.90f, 0.90f), new Color(0.90f, 0.82f, 0.82f), new Color(0.80f, 0.72f, 0.74f));
+            return b.ToMesh("Tidewalk_TravelerScarfTail");
         }
 
         /// <summary>

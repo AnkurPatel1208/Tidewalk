@@ -166,12 +166,13 @@ namespace Tidewalk.Runtime
             _foliageMat.SetColor("_ShadowTint", p.shadowTint);
             _foliageMat.SetColor("_RimColor", p.sunGlowColor);
 
-            // Water lily pads
-            _lilyPadMat.SetColor("_TopColor", Color.Lerp(new Color(0.42f, 0.72f, 0.60f), p.waterShallow, 0.22f));
-            _lilyPadMat.SetColor("_SideColor", new Color(0.28f, 0.52f, 0.46f));
+            // Water lily pads (calm muted jade-sage so pads never glare white)
+            _lilyPadMat.SetColor("_TopColor", Color.Lerp(new Color(0.28f, 0.52f, 0.45f), p.waterDeep, 0.28f));
+            _lilyPadMat.SetColor("_SideColor", Color.Lerp(new Color(0.20f, 0.39f, 0.35f), p.waterDeep, 0.32f));
             _lilyPadMat.SetColor("_BottomColor", p.waterDeep);
             _lilyPadMat.SetColor("_ShadowTint", p.shadowTint);
-            _lilyPadMat.SetColor("_RimColor", p.sunGlowColor);
+            _lilyPadMat.SetColor("_RimColor", Color.Lerp(p.waterShallow, p.sunGlowColor, 0.25f));
+            _lilyPadMat.SetFloat("_RimStrength", 0.14f);
 
             // Soft pastel lotus petals
             _lotusMat.SetColor("_TopColor", Color.Lerp(new Color(1.0f, 0.84f, 0.88f), p.skyHorizon, 0.25f));
@@ -223,88 +224,65 @@ namespace Tidewalk.Runtime
             ClearDecor();
             var rng = new System.Random(9001 + worldIndex * 317);
 
-            // Safe ring outside the puzzle island (camera looks from -X,-Z toward +X,+Z).
-            // Screen-left = (-X, +Z), Screen-right = (+X, -Z), Screen-top = (+X, +Z) kept open for TIDEWALK title!
-            float clearRadius = Mathf.Max(gridW, gridH) * 0.55f + 2.8f;
+            // Safe portrait-aware framing around the puzzle island (camera yaw 45°, ortho portrait halfW ~ 2.7..3.2):
+            // Screen-right axis = (+X, -Z) / sqrt(2); keep clear of the right-edge Water Gauge & top/bottom UI chrome.
+            float clearRadius = Mathf.Max(gridW, gridH) * 0.52f + 1.45f;
 
-            // 1. Graceful miniature distant sanctuary islets framing left and right flanks (zero title obstruction!)
-            Vector3[] sanctuarySpots =
+            // 1. Curated Floating Water Lily Pads & Pastel Lotus Blossoms in quiet open water
+            Vector2[] lilyCoords =
             {
-                new Vector3(-clearRadius * 1.18f, 0f,  clearRadius * 0.55f), // Mid-left quiet cypress islet
-                new Vector3( clearRadius * 0.92f, 0f, -clearRadius * 0.98f), // Lower-right sanctuary spire
-                new Vector3(-clearRadius * 0.95f, 0f, -clearRadius * 0.65f), // Lower-left ruined stone outcrop
-                new Vector3( clearRadius * 1.25f, 0f,  clearRadius * 0.05f)  // Mid-right miniature arch shrine
+                new Vector2(-2.05f,  1.25f),
+                new Vector2(-1.60f, -1.75f),
+                new Vector2( 0.85f, -2.15f),
+                new Vector2(-2.15f, -0.35f),
+                new Vector2( 1.25f,  2.20f)
             };
-
-            for (int i = 0; i < sanctuarySpots.Length; i++)
+            for (int i = 0; i < lilyCoords.Length; i++)
             {
-                Vector3 pos = sanctuarySpots[i] + new Vector3(
-                    (float)(rng.NextDouble() * 0.5 - 0.25),
-                    0f,
-                    (float)(rng.NextDouble() * 0.5 - 0.25));
-                float scale = (i == 3 || i == 1) ? 0.44f : 0.48f;
-
-                if (i == 3)
-                    BuildDistantArchSanctuary(pos, scale, rng);
-                else if (i == 1)
-                    BuildDistantSteppedTower(pos, scale, rng);
-                else
-                    BuildCypressOutcrop(pos, scale, rng);
-            }
-
-            // 2. Delicate floating sky monoliths flanking upper-left & upper-right sky
-            Vector3[] monoSpots =
-            {
-                new Vector3(-clearRadius * 1.12f, 3.8f, clearRadius * 0.72f),
-                new Vector3( clearRadius * 1.15f, 4.1f, clearRadius * 0.45f)
-            };
-
-            for (int i = 0; i < monoSpots.Length; i++)
-            {
-                var mono = BuildFloatingMonolith($"FloatingMonolith_{i}", monoSpots[i], 0.34f + i * 0.05f);
-                _floatingMonoliths.Add(mono);
-                _monolithBasePos.Add(monoSpots[i]);
-            }
-
-            // 3. Floating Water Lily Pads & Pastel Lotus Blossoms (bob & rise directly with water!)
-            int lilyCount = 11;
-            for (int i = 0; i < lilyCount; i++)
-            {
-                float angle = (i / (float)lilyCount) * Mathf.PI * 2f + (float)(rng.NextDouble() * 0.35 - 0.175);
-                float dist = Mathf.Lerp(clearRadius * 0.72f, clearRadius * 1.24f, (float)rng.NextDouble());
-                Vector3 pos = new Vector3(Mathf.Cos(angle) * dist, _currentWaterY, Mathf.Sin(angle) * dist);
-                bool withLotus = rng.Next(100) < 68;
-                float s = Mathf.Lerp(0.68f, 1.08f, (float)rng.NextDouble());
+                float sx = lilyCoords[i].x + (float)(rng.NextDouble() * 0.24 - 0.12);
+                float sy = lilyCoords[i].y + (float)(rng.NextDouble() * 0.24 - 0.12);
+                float wx = (sx + sy) * 0.7071f;
+                float wz = (sy - sx) * 0.7071f;
+                Vector3 pos = new Vector3(wx, _currentWaterY + 0.055f, wz);
+                bool withLotus = (i % 2 == 0);
+                float s = Mathf.Lerp(0.68f, 0.90f, (float)rng.NextDouble());
                 var pad = BuildLilyPadCluster($"LilyPad_{i}", pos, s, withLotus, rng);
                 _waterProps.Add(pad);
                 _waterPropOffsets.Add((float)rng.NextDouble() * Mathf.PI * 2f);
             }
 
-            // 4. Warm Glowing Floating Paper Lanterns drifting around the sanctuary lagoon
-            int lanternCount = 6;
-            for (int i = 0; i < lanternCount; i++)
+            // 2. Warm Glowing Floating Paper Lanterns gently framing the sanctuary (clear triangle, zero pillar crowding!)
+            Vector2[] lanternCoords =
             {
-                float angle = (i / (float)lanternCount) * Mathf.PI * 2f + 0.42f;
-                float dist = Mathf.Lerp(clearRadius * 0.62f, clearRadius * 1.08f, (float)rng.NextDouble());
-                Vector3 pos = new Vector3(Mathf.Cos(angle) * dist, _currentWaterY, Mathf.Sin(angle) * dist);
+                new Vector2(-1.85f,  2.55f),
+                new Vector2(-2.10f, -2.55f),
+                new Vector2( 1.15f, -3.15f)
+            };
+            for (int i = 0; i < lanternCoords.Length; i++)
+            {
+                float sx = lanternCoords[i].x + (float)(rng.NextDouble() * 0.22 - 0.11);
+                float sy = lanternCoords[i].y + (float)(rng.NextDouble() * 0.22 - 0.11);
+                float wx = (sx + sy) * 0.7071f;
+                float wz = (sy - sx) * 0.7071f;
+                Vector3 pos = new Vector3(wx, _currentWaterY + 0.05f, wz);
                 var lantern = BuildFloatingLantern($"FloatingLantern_{i}", pos);
                 _waterProps.Add(lantern);
                 _waterPropOffsets.Add((float)rng.NextDouble() * Mathf.PI * 2f);
             }
 
-            // 5. Soft Painterly Mist Glow Quads floating calmly behind the island (zero boxy edges!)
-            for (int i = 0; i < 4; i++)
+            // 3. Soft Painterly Mist Glow Quads drifting calmly behind the sanctuary (zero boxy edges!)
+            for (int i = 0; i < 3; i++)
             {
-                float zOff = clearRadius * 0.85f + i * 1.6f;
-                float xOff = -3.8f + i * 2.5f;
-                float yOff = 1.6f + i * 0.85f;
+                float zOff = clearRadius * 0.95f + i * 1.4f;
+                float xOff = -2.8f + i * 2.2f;
+                float yOff = 1.9f + i * 0.75f;
                 var cloud = MakePrimitive($"MistRibbon_{i}", PrimitiveType.Quad, _decorRoot,
                     new Vector3(xOff, yOff, zOff),
-                    new Vector3(7.5f + i * 1.8f, 2.2f + (i % 2) * 0.7f, 1f),
+                    new Vector3(7.2f + i * 1.5f, 2.0f + (i % 2) * 0.5f, 1f),
                     _mistRibbonMat);
                 cloud.transform.rotation = Quaternion.Euler(20f, 45f, 0f);
                 _cloudRibbons.Add(cloud.transform);
-                _cloudSpeeds.Add(0.14f + i * 0.04f);
+                _cloudSpeeds.Add(0.12f + i * 0.03f);
                 _cloudBaseX.Add(xOff);
             }
         }
@@ -470,14 +448,14 @@ namespace Tidewalk.Runtime
                 m.Rotate(Vector3.up, 8f * Time.deltaTime, Space.World);
             }
 
-            // Keep lotus pads & floating paper lanterns riding & gently bobbing on the live water surface!
+            // Keep lotus pads & floating paper lanterns riding cleanly ABOVE wave crests (zero foam white-out!).
             for (int i = 0; i < _waterProps.Count; i++)
             {
                 Transform wp = _waterProps[i];
                 if (wp == null) continue;
                 float phase = _waterPropOffsets[i];
                 Vector3 p = wp.position;
-                p.y = _currentWaterY + Mathf.Sin(t * 1.25f + phase) * 0.024f;
+                p.y = _currentWaterY + 0.052f + Mathf.Sin(t * 1.25f + phase) * 0.011f;
                 wp.position = p;
             }
 

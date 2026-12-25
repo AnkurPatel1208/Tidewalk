@@ -12,6 +12,8 @@ namespace Tidewalk.Runtime
     public class PlayerView : MonoBehaviour
     {
         [SerializeField] private Transform bodyRoot;
+        [SerializeField] private Transform scarfTail;
+        [SerializeField] private Transform lanternOrb;
         [SerializeField] private float breatheSpeed = 1.8f;
         [SerializeField] private float breatheScale = 0.03f;
         [SerializeField] private float stepDuration = 0.24f;
@@ -20,6 +22,8 @@ namespace Tidewalk.Runtime
         private bool _isMoving;
         private Sequence _activeSequence;
         private Vector3 _baseScale = Vector3.one;
+        private Vector3 _lanternBaseLocalPos;
+        private bool _hasLanternPos;
 
         public bool IsMoving => _isMoving;
 
@@ -30,6 +34,11 @@ namespace Tidewalk.Runtime
             if (bodyRoot == null)
                 bodyRoot = transform;
             _baseScale = bodyRoot.localScale;
+            if (lanternOrb != null)
+            {
+                _lanternBaseLocalPos = lanternOrb.localPosition;
+                _hasLanternPos = true;
+            }
         }
 
         private void OnDestroy()
@@ -124,11 +133,26 @@ namespace Tidewalk.Runtime
 
         private void Update()
         {
+            float t = Time.time;
+
+            if (scarfTail != null)
+            {
+                float swayX = Mathf.Sin(t * 2.2f) * (_isMoving ? 18f : 7f) + (_isMoving ? 14f : 0f);
+                float swayY = Mathf.Cos(t * 1.6f) * 8f;
+                scarfTail.localRotation = Quaternion.Euler(swayX, swayY, 0f);
+            }
+
+            if (lanternOrb != null && _hasLanternPos)
+            {
+                float bob = Mathf.Sin(t * 2.4f) * 0.018f;
+                lanternOrb.localPosition = _lanternBaseLocalPos + new Vector3(0f, bob, 0f);
+            }
+
             if (_isMoving || bodyRoot == null)
                 return;
 
-            float pulse = Mathf.Sin(Time.time * breatheSpeed) * breatheScale;
-            bodyRoot.localScale = new Vector3(_baseScale.x - pulse * 0.4f, _baseScale.y + pulse, _baseScale.z - pulse * 0.4f);
+            float pulse = Mathf.Sin(t * breatheSpeed) * breatheScale;
+            bodyRoot.localScale = new Vector3(_baseScale.x - pulse * 0.35f, _baseScale.y + pulse, _baseScale.z - pulse * 0.35f);
         }
     }
 }

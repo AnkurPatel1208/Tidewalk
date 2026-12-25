@@ -16,8 +16,12 @@ namespace Tidewalk.Runtime
         [SerializeField] private Ease tweenEase = Ease.InOutSine;
 
         private Tween _waterTween;
+        private Tween _rippleTween;
+        private Renderer _waterRenderer;
+        private MaterialPropertyBlock _mpb;
         private int _waterLevel;
         private float _currentSurfaceY;
+        private static readonly int RipplePulseId = Shader.PropertyToID("_RipplePulse");
 
         public int WaterLevel => _waterLevel;
         public float CurrentSurfaceY => _currentSurfaceY;
@@ -30,11 +34,14 @@ namespace Tidewalk.Runtime
         {
             if (waterPlane == null)
                 waterPlane = transform;
+            _waterRenderer = waterPlane.GetComponent<Renderer>();
+            _mpb = new MaterialPropertyBlock();
         }
 
         private void OnDestroy()
         {
             _waterTween?.Kill();
+            _rippleTween?.Kill();
         }
 
         public void SetWaterLevelImmediate(int waterLevel)
@@ -67,9 +74,24 @@ namespace Tidewalk.Runtime
                 return;
             }
 
+            _rippleTween?.Kill();
+            _rippleTween = DOVirtual.Float(0f, 1f, Mathf.Max(0.45f, duration + 0.35f), t =>
+            {
+                ApplyRipplePulse(Mathf.Sin(t * Mathf.PI));
+            }).SetEase(Ease.OutQuad).OnComplete(() => ApplyRipplePulse(0f));
+
             _waterTween = DOVirtual.Float(_currentSurfaceY, targetY, duration, ApplySurfaceY)
                 .SetEase(tweenEase)
                 .OnComplete(() => onComplete?.Invoke());
+        }
+
+        private void ApplyRipplePulse(float pulse)
+        {
+            if (_waterRenderer == null) return;
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
+            _waterRenderer.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(RipplePulseId, pulse);
+            _waterRenderer.SetPropertyBlock(_mpb);
         }
 
         private void ApplySurfaceY(float y)

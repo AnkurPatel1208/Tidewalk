@@ -76,6 +76,8 @@ namespace Tidewalk.Runtime
         private static readonly int DeepColorId = Shader.PropertyToID("_DeepColor");
         private static readonly int FoamColorId = Shader.PropertyToID("_FoamColor");
         private static readonly int SkyReflectColorId = Shader.PropertyToID("_SkyReflectColor");
+        private static readonly int SkyTopColorId = Shader.PropertyToID("_SkyTopColor");
+        private static readonly int ScatterColorId = Shader.PropertyToID("_ScatterColor");
 
         private static readonly int GlowColorId = Shader.PropertyToID("_GlowColor");
         private static readonly int CoreColorId = Shader.PropertyToID("_CoreColor");
@@ -147,6 +149,8 @@ namespace Tidewalk.Runtime
                 waterMat.SetColor(FoamColorId, foamColor);
                 waterMat.SetColor(CausticsColorId, causticsColor);
                 waterMat.SetColor(SkyReflectColorId, skyHorizon);
+                waterMat.SetColor(SkyTopColorId, skyTop);
+                waterMat.SetColor(ScatterColorId, Color.Lerp(waterShallow, Color.cyan, 0.28f));
             }
 
             if (raftMat != null)

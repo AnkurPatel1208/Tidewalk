@@ -567,7 +567,16 @@ namespace Tidewalk.Editor
                 return mesh;
             }
 
-            EditorUtility.CopySerialized(mesh, existing);
+            // Directly replace live mesh buffers so GPU caches refresh immediately while keeping GUID.
+            existing.Clear();
+            existing.vertices = mesh.vertices;
+            existing.normals = mesh.normals;
+            existing.uv = mesh.uv;
+            if (mesh.colors != null && mesh.colors.Length == mesh.vertexCount)
+                existing.colors = mesh.colors;
+            existing.triangles = mesh.triangles;
+            existing.RecalculateBounds();
+            existing.UploadMeshData(false);
             existing.name = assetName;
             Object.DestroyImmediate(mesh);
             EditorUtility.SetDirty(existing);

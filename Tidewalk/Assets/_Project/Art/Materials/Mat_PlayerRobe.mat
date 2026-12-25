@@ -30,14 +30,14 @@ Material:
     - _GradientOffset: 0
     - _ReceiveCaustics: 0
     - _RimPower: 3.2
-    - _RimStrength: 0.42
+    - _RimStrength: 0.48
     m_Colors:
-    - _BottomColor: {r: 0.76, g: 0.71, b: 0.7, a: 1}
+    - _BottomColor: {r: 0.78, g: 0.75, b: 0.8, a: 1}
     - _CausticsColor: {r: 0.78, g: 0.96, b: 0.94, a: 0.55}
-    - _RimColor: {r: 1, g: 0.98, b: 0.92, a: 1}
-    - _ShadowTint: {r: 0.56, g: 0.52, b: 0.7, a: 1}
-    - _SideColor: {r: 0.95, g: 0.92, b: 0.87, a: 1}
-    - _TopColor: {r: 1, g: 0.98, b: 0.94, a: 1}
+    - _RimColor: {r: 1, g: 0.99, b: 0.95, a: 1}
+    - _ShadowTint: {r: 0.58, g: 0.56, b: 0.7, a: 1}
+    - _SideColor: {r: 0.95, g: 0.93, b: 0.9, a: 1}
+    - _TopColor: {r: 1, g: 0.99, b: 0.96, a: 1}
     - _WetTint: {r: 0.41999996, g: 0.68, b: 0.72, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

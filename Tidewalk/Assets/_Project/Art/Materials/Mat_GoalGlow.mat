@@ -28,7 +28,7 @@ Material:
     - _PulseAmount: 0.22
     - _PulseSpeed: 1.4
     m_Colors:
-    - _CoreColor: {r: 1.8691199, g: 1.3879566, b: 0.51004803, a: 1}
-    - _GlowColor: {r: 1.584, g: 1.2175058, b: 0.5544, a: 0.94}
+    - _CoreColor: {r: 1.8691199, g: 1.2888168, b: 0.42670685, a: 1}
+    - _GlowColor: {r: 1.584, g: 1.1305411, b: 0.46381178, a: 0.94}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

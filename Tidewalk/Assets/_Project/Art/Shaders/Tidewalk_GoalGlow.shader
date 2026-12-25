@@ -2,10 +2,10 @@ Shader "Tidewalk/GoalGlow"
 {
     Properties
     {
-        [HDR] _GlowColor ("Glow Color", Color) = (1.6, 1.25, 0.65, 0.92)
-        [HDR] _CoreColor ("Core Color", Color) = (2.1, 1.85, 1.35, 1.0)
-        _PulseSpeed ("Pulse Speed", Range(0.2, 4.0)) = 1.4
-        _PulseAmount ("Pulse Amount", Range(0.0, 0.5)) = 0.22
+        [HDR] _GlowColor ("Warm Amber Glow", Color) = (1.55, 1.02, 0.44, 0.94)
+        [HDR] _CoreColor ("Radiant Ivory Core", Color) = (2.15, 1.75, 1.15, 1.0)
+        _PulseSpeed ("Pulse Speed", Range(0.2, 4.0)) = 1.3
+        _PulseAmount ("Pulse Amount", Range(0.0, 0.4)) = 0.18
     }
 
     SubShader
@@ -58,15 +58,23 @@ Shader "Tidewalk/GoalGlow"
 
             half4 frag(Varyings IN) : SV_Target
             {
-                float pulse = 1.0 + sin(_Time.y * _PulseSpeed) * _PulseAmount;
-                float centerX = 1.0 - abs(IN.uv.x * 2.0 - 1.0);
-                float vFade = smoothstep(0.0, 0.2, IN.uv.y) * (1.0 - smoothstep(0.82, 1.0, IN.uv.y));
-                float shimmer = 0.92 + 0.08 * sin(IN.uv.y * 12.0 - _Time.y * 2.6);
+                float t = _Time.y;
+                float pulse = 1.0 + sin(t * _PulseSpeed) * _PulseAmount;
 
-                float core = saturate(centerX * 1.15) * saturate(0.3 + IN.uv.y * 0.7);
-                half3 col = lerp(_GlowColor.rgb, _CoreColor.rgb, core * 0.65) * (pulse * shimmer);
-                half alpha = saturate((0.45 + centerX * 0.55) * (0.55 + vFade * 0.45)) * _GlowColor.a;
+                // Soft glowing inner heart rising up toward the curved arch crown.
+                float distFromCenter = abs(IN.uv.x * 2.0 - 1.0);
+                float centerGlow = pow(saturate(1.0 - distFromCenter), 1.35);
+                float verticalGrad = smoothstep(0.0, 0.85, IN.uv.y);
+                float lightBeam = 0.92 + 0.08 * sin(IN.uv.y * 4.5 - t * 1.4);
+                float risingSparkle = pow(saturate(sin(IN.uv.y * 14.0 - t * 2.4 + IN.uv.x * 6.0) * 0.5 + 0.5), 18.0) * 0.16;
 
+                // Rich amber outer border grading smoothly into luminous golden-ivory center.
+                float coreMask = saturate(centerGlow * (0.48 + verticalGrad * 0.62));
+                half3 col = lerp(_GlowColor.rgb, _CoreColor.rgb, coreMask) * (pulse * lightBeam);
+                col += _CoreColor.rgb * risingSparkle;
+
+                // Grounded soft glow at step threshold + crisp velvety edge fade inside stone arch.
+                half alpha = saturate(0.76 + centerGlow * 0.24) * _GlowColor.a;
                 return half4(col, alpha);
             }
             ENDHLSL

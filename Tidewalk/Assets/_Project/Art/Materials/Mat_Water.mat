@@ -25,21 +25,27 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CausticsScale: 1.6
+    - _CausticsScale: 1.25
     - _DepthFade: 2
     - _FoamDistance: 0.22
     - _FoamSoftness: 0.08
     - _FresnelPower: 3.5
+    - _RefractionStrength: 0.018
+    - _RipplePulse: 0
     - _Smoothness: 0.82
+    - _SwellAmplitude: 0.024
     - _WaveScale: 1.15
     - _WaveSpeed: 0.55
     - _WaveStrength: 0.09
     m_Colors:
+    - _Absorption: {r: 1.35, g: 0.58, b: 0.34, a: 0}
     - _CausticsColor: {r: 0.84, g: 0.98, b: 0.96, a: 0.52}
-    - _DeepColor: {r: 0.16470589, g: 0.36078432, b: 0.49019608, a: 0.92}
+    - _DeepColor: {r: 0.16078432, g: 0.36862746, b: 0.5372549, a: 0.92}
     - _FoamColor: {r: 0.96, g: 0.99, b: 1, a: 0.95}
-    - _ShallowColor: {r: 0.3882353, g: 0.78039217, b: 0.74509805, a: 0.74}
-    - _SkyReflectColor: {r: 0.96862745, g: 0.7058824, b: 0.627451, a: 1}
+    - _ScatterColor: {r: 0.2597647, g: 0.85035294, b: 0.85035294, a: 0.8128}
+    - _ShallowColor: {r: 0.36078432, g: 0.7921569, b: 0.7921569, a: 0.74}
+    - _SkyReflectColor: {r: 0.9254902, g: 0.7294118, b: 0.8156863, a: 1}
+    - _SkyTopColor: {r: 0.3529412, g: 0.30980393, b: 0.56078434, a: 1}
     - _SpecularColor: {r: 1, g: 0.95, b: 0.88, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
