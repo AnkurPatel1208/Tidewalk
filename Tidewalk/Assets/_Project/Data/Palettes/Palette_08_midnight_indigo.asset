@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9964b74710ee54177a0dc7d4dc2c2da5, type: 3}
+  m_Name: Palette_08_midnight_indigo
+  m_EditorClassIdentifier: Tidewalk.Runtime::Tidewalk.Runtime.WorldPaletteSO
+  paletteId: midnight_indigo
+  displayName: Midnight Indigo
+  isDuskFireflyWorld: 1
+  skyTop: {r: 0.11764706, g: 0.14117648, b: 0.2784314, a: 1}
+  skyHorizon: {r: 0.30588236, g: 0.3529412, b: 0.5411765, a: 1}
+  skyBottom: {r: 0.078431375, g: 0.09803922, b: 0.2, a: 1}
+  sunGlowColor: {r: 0.8627451, g: 0.89411765, b: 1, a: 1}
+  fogColor: {r: 0.25882354, g: 0.3, b: 0.4754902, a: 1}
+  fogDensity: 0.017
+  sunLightColor: {r: 0.9382353, g: 0.95235294, b: 1, a: 1}
+  sunIntensity: 1.15
+  shadowTint: {r: 0.18392158, g: 0.20745099, b: 0.34980392, a: 1}
+  ambientSky: {r: 0.4447059, g: 0.48235294, b: 0.6329412, a: 1}
+  ambientEquator: {r: 0.30588236, g: 0.3529412, b: 0.5411765, a: 1}
+  ambientGround: {r: 0.078431375, g: 0.09803922, b: 0.2, a: 1}
+  stoneTop: {r: 0.84313726, g: 0.8627451, b: 0.9411765, a: 1}
+  stoneSide: {r: 0.5411765, g: 0.5686275, b: 0.7294118, a: 1}
+  stoneBottom: {r: 0.21960784, g: 0.24313726, b: 0.3882353, a: 1}
+  pillarTop: {r: 0.8666667, g: 0.8833333, b: 0.95, a: 1}
+  pillarSide: {r: 0.4704314, g: 0.49701962, b: 0.65435296, a: 1}
+  rimColor: {r: 0.8627451, g: 0.89411765, b: 1, a: 1}
+  waterShallow: {r: 0.23921569, g: 0.5882353, b: 0.65882355, a: 0.74}
+  waterDeep: {r: 0.09019608, g: 0.19215687, b: 0.32156864, a: 0.92}
+  foamColor: {r: 0.96, g: 0.99, b: 1, a: 0.95}
+  causticsColor: {r: 0.84, g: 0.98, b: 0.96, a: 0.52}
+  raftWood: {r: 0.8392157, g: 0.6117647, b: 0.41568628, a: 1}
+  raftTrim: {r: 0.61960787, g: 0.40392157, b: 0.25882354, a: 1}
+  ropeColor: {r: 0.9490196, g: 0.8784314, b: 0.7490196, a: 1}
+  goalGlowColor: {r: 1.65, g: 1.4494117, b: 1.0094118, a: 0.95}
+  accentColor: {r: 1, g: 0.8784314, b: 0.6117647, a: 1}
+  colorFilter: {r: 1, g: 1, b: 1, a: 1}
+  saturation: 8
+  contrast: 6
+  bloomIntensity: 0.48
+  bloomThreshold: 0.95
+  vignetteIntensity: 0.22

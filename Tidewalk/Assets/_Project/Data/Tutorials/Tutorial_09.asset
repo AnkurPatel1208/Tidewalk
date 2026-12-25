@@ -1,0 +1,253 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5ce52f0e50394223987c6a7a8692795, type: 3}
+  m_Name: Tutorial_09
+  m_EditorClassIdentifier: Tidewalk.Runtime::Tidewalk.Runtime.LevelOverrideSO
+  overrideGlobalIndex: 8
+  data:
+    levelId: w01_l09
+    worldIndex: 0
+    levelInWorld: 8
+    displayName: Point of No Return
+    width: 5
+    height: 4
+    minWater: 0
+    maxWater: 3
+    startWater: 0
+    parMoves: 6
+    isTutorial: 1
+    tutorialHintKey: tutorial_no_return
+    mechanics: 0
+    tideStepInterval: 0
+    tideStartsRising: 1
+    cells:
+    - type: 2
+      height: 2
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 2
+      height: 4
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 1
+      height: 1
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 4
+      height: 1
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 3
+      height: 1
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 1
+      height: 2
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 3
+      height: 1
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 5
+      height: 4
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 2
+      height: 3
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    - type: 0
+      height: 0
+      oneWayDir: 0
+      isInvertedRaft: 0
+      isFragile: 0
+      groupId: -1
+      isSwitch: 0
+      isGate: 0
+      gateStartsOpen: 0
+      isRotatingStair: 0
+      stairStartsEastWest: 0
+    rails: []
