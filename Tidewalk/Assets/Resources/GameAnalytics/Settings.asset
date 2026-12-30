@@ -12,20 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f78192cec1344d83a177ac5e6139ab3, type: 3}
   m_Name: Settings
   m_EditorClassIdentifier: Assembly-CSharp::GameAnalyticsSDK.Setup.Settings
-  gameKey: []
-  secretKey: []
-  Build: []
-  SelectedPlatformOrganization: []
-  SelectedPlatformStudio: []
-  SelectedPlatformGame: []
-  SelectedPlatformGameID: 
-  SelectedOrganization: 
-  SelectedStudio: 
-  SelectedGame: 
+  gameKey:
+  - e3a77755c258011f7c6d3f1ef261f0bd
+  secretKey:
+  - 10fba158c29b8b4e902c89b2b36234ec5a86b925
+  Build:
+  - 0.1
+  SelectedPlatformOrganization:
+  - 
+  SelectedPlatformStudio:
+  - 
+  SelectedPlatformGame:
+  - 
+  SelectedPlatformGameID: ffffffff
+  SelectedOrganization: 00000000
+  SelectedStudio: 00000000
+  SelectedGame: 00000000
   NewVersion: 
   Changes: 
-  StudioName: 
-  GameName: 
+  StudioName: Achyuta Labs
+  GameName: Tidewalk
   EmailGA: 
   InfoLogEditor: 1
   InfoLogBuild: 1
@@ -37,9 +43,9 @@ MonoBehaviour:
   ResourceItemTypes: []
   ResourceCurrencies: []
   LastCreatedGamePlatform: 0
-  Platforms: 
+  Platforms: 0b000000
   UsePlayerSettingsBuildNumber: 0
-  BuildNumberAutoDetect: 
+  BuildNumberAutoDetect: 01
   SubmitErrors: 1
   NativeErrorReporting: 0
   MaxErrorCount: 10
