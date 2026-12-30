@@ -183,6 +183,10 @@ namespace Tidewalk.Tests.EditMode
                     Assert.IsTrue(solve.Solvable, $"{id} is NOT solvable!");
                     Assert.AreEqual(solve.MinActions, level.parMoves, $"{id} parMoves mismatch.");
                     Assert.GreaterOrEqual(level.parMoves, 3, $"{id} is trivially short.");
+                    bool isTut = level.isTutorial;
+                    Assert.IsTrue(
+                        IsometricVisibility.CheckLevel(level, solve, out string visErr, rejectDenseBricks: !isTut, checkAllStonesAtRest: !isTut),
+                        $"{id} failed isometric visibility check: {visErr}");
                     verified++;
                 }
             }

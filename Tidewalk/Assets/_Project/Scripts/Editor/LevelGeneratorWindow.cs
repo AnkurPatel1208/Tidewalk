@@ -213,7 +213,7 @@ namespace Tidewalk.Editor
                         world,
                         baseSeed,
                         overrides,
-                        maxAttemptsPerSlot: 350,
+                        maxAttemptsPerSlot: 600,
                         progressLog: Debug.LogWarning);
 
                     var levelIds = new string[worldEntries.Count];
@@ -334,6 +334,14 @@ namespace Tidewalk.Editor
                         continue;
                     }
 
+                    bool isTutorial = level.isTutorial;
+                    if (!IsometricVisibility.CheckLevel(level, solve, out string visErr, rejectDenseBricks: !isTutorial, checkAllStonesAtRest: !isTutorial))
+                    {
+                        failed++;
+                        failures.Add($"{id}: visibility ({visErr})");
+                        continue;
+                    }
+
                     valid++;
                 }
             }
@@ -354,6 +362,7 @@ namespace Tidewalk.Editor
             sb.AppendLine($"- **Total Levels**: {allEntries.Count}");
 
             int solvableCount = 0;
+            int visibleCount = 0;
             int walkOnlyCount = 0;
             int minParGlobal = int.MaxValue;
             int maxParGlobal = 0;
@@ -361,12 +370,15 @@ namespace Tidewalk.Editor
             foreach (GeneratedLevelEntry e in allEntries)
             {
                 if (e.Solve.Solvable) solvableCount++;
+                if (IsometricVisibility.CheckLevel(e.Level, e.Solve, out _, rejectDenseBricks: !e.Level.isTutorial, checkAllStonesAtRest: !e.Level.isTutorial))
+                    visibleCount++;
                 if (e.Solve.WalkOnlySolvable) walkOnlyCount++;
                 if (e.Level.parMoves < minParGlobal) minParGlobal = e.Level.parMoves;
                 if (e.Level.parMoves > maxParGlobal) maxParGlobal = e.Level.parMoves;
             }
 
             sb.AppendLine($"- **Solvable**: {solvableCount} / {allEntries.Count} (100% guaranteed by BFS solver)");
+            sb.AppendLine($"- **Isometric Visible & Clickable**: {visibleCount} / {allEntries.Count} (ray-AABB checked)");
             sb.AppendLine($"- **Walk-Only Levels**: {walkOnlyCount} (Tutorials 1–2 only expected)");
             sb.AppendLine($"- **Global Par Range**: {minParGlobal} .. {maxParGlobal} actions");
             sb.AppendLine();

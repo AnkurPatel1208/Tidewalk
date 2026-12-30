@@ -82,6 +82,11 @@ namespace Tidewalk.Core
                 if (!MatchesRequiredMechanic(p.requiredMechanic, candidate, solve))
                     continue;
 
+                // Guarantee every tile, raft, switch, gate, stair, rail stop, Start, Goal,
+                // and solution path step is clearly visible & clickable from the fixed isometric camera.
+                if (!IsometricVisibility.CheckLevel(candidate, solve, out _, rejectDenseBricks: true, checkAllStonesAtRest: true))
+                    continue;
+
                 candidate.parMoves = solve.MinActions;
                 return new GeneratedLevelEntry
                 {
@@ -371,13 +376,20 @@ namespace Tidewalk.Core
             level.startWater = rng.Next(p.minWater, p.maxWater + 1);
             level.mechanics = p.enabledMechanics;
 
-            // Choose well-separated Start & Goal on opposite halves/corners for pleasing silhouettes.
+            // Choose well-separated Start & Goal with Start generally toward the foreground (smaller x+y)
+            // and Goal toward the back (larger x+y) so tall Goal arches rise naturally behind the temple.
             GridCoord start = new GridCoord(rng.Next(0, Math.Max(1, w / 2)), rng.Next(0, h));
             GridCoord goal = new GridCoord(rng.Next(w / 2, w), rng.Next(0, h));
             if (start.ManhattanDistance(goal) < Math.Max(2, (w + h) / 3))
             {
-                start = new GridCoord(0, rng.Next(0, h));
-                goal = new GridCoord(w - 1, rng.Next(0, h));
+                start = new GridCoord(0, rng.Next(0, Math.Max(1, (h + 1) / 2)));
+                goal = new GridCoord(w - 1, rng.Next(h / 2, h));
+            }
+            if (start.x + start.y > goal.x + goal.y)
+            {
+                GridCoord tmp = start;
+                start = goal;
+                goal = tmp;
             }
 
             // Carve a meandering non-overlapping skeleton path from Start to Goal.
@@ -484,6 +496,10 @@ namespace Tidewalk.Core
                 }
             }
 
+            // Reject dense 3x3 solid stone bricks early so floating temples keep clean open water silhouettes.
+            if (IsometricVisibility.HasDenseSolidBlock(level, maxSolidIn3x3: 7))
+                return null;
+
             // Optional MovingRaftRail along a 2-3 cell water gap intersecting or adjacent to path.
             if (hasRails)
             {
@@ -523,9 +539,10 @@ namespace Tidewalk.Core
                 level.tideStartsRising = level.startWater < level.maxWater && rng.Next(100) < 60;
             }
 
-            // Add 1..4 scenic Pillars on Empty cells for Monument Valley temple framing.
+            // Add 1..4 scenic Pillars on Empty cells for Monument Valley temple framing,
+            // strictly avoiding any cell/height that would occlude playable tiles from the camera.
             int pillarTarget = rng.Next(1, Math.Min(5, (w * h) / 5 + 1));
-            for (int tries = 0; tries < pillarTarget * 5 && pillarTarget > 0; tries++)
+            for (int tries = 0; tries < pillarTarget * 8 && pillarTarget > 0; tries++)
             {
                 int px = rng.Next(0, w);
                 int py = rng.Next(0, h);
@@ -534,7 +551,21 @@ namespace Tidewalk.Core
                 if (IsOnAnyRail(level, new GridCoord(px, py)))
                     continue;
 
-                level.SetCell(px, py, CellData.Pillar(rng.Next(2, 5)));
+                int chosenH = 0;
+                int startPH = rng.Next(2, 5);
+                for (int ph = startPH; ph >= 2; ph--)
+                {
+                    if (!IsometricVisibility.WouldPillarOccludeAnyCell(level, px, py, ph))
+                    {
+                        chosenH = ph;
+                        break;
+                    }
+                }
+
+                if (chosenH == 0)
+                    continue;
+
+                level.SetCell(px, py, CellData.Pillar(chosenH));
                 pillarTarget--;
             }
 

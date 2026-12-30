@@ -1,4 +1,4 @@
-﻿{
+{
     "levelId": "w04_l20",
     "worldIndex": 3,
     "levelInWorld": 19,
@@ -7,7 +7,7 @@
     "height": 4,
     "minWater": 0,
     "maxWater": 3,
-    "startWater": 0,
+    "startWater": 3,
     "parMoves": 6,
     "isTutorial": false,
     "tutorialHintKey": "",
@@ -15,58 +15,6 @@
     "tideStepInterval": 0,
     "tideStartsRising": true,
     "cells": [
-        {
-            "type": 1,
-            "height": 1,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 1,
-            "height": 1,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 5,
-            "height": 4,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
         {
             "type": 0,
             "height": 0,
@@ -82,58 +30,6 @@
         },
         {
             "type": 4,
-            "height": 1,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 2,
             "height": 4,
             "oneWayDir": 0,
             "isInvertedRaft": false,
@@ -146,8 +42,151 @@
             "stairStartsEastWest": false
         },
         {
-            "type": 2,
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 1,
             "height": 4,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
+            "oneWayDir": 0,
+            "isInvertedRaft": false,
+            "isFragile": false,
+            "groupId": -1,
+            "isSwitch": false,
+            "isGate": false,
+            "gateStartsOpen": false,
+            "isRotatingStair": false,
+            "stairStartsEastWest": false
+        },
+        {
+            "type": 0,
+            "height": 0,
             "oneWayDir": 0,
             "isInvertedRaft": false,
             "isFragile": false,
@@ -198,47 +237,8 @@
             "stairStartsEastWest": false
         },
         {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 2,
-            "height": 4,
-            "oneWayDir": 0,
-            "isInvertedRaft": false,
-            "isFragile": false,
-            "groupId": -1,
-            "isSwitch": false,
-            "isGate": false,
-            "gateStartsOpen": false,
-            "isRotatingStair": false,
-            "stairStartsEastWest": false
-        },
-        {
-            "type": 0,
-            "height": 0,
+            "type": 5,
+            "height": 1,
             "oneWayDir": 0,
             "isInvertedRaft": false,
             "isFragile": false,
@@ -282,15 +282,11 @@
             "stops": [
                 {
                     "x": 1,
-                    "y": 1
+                    "y": 2
                 },
                 {
-                    "x": 2,
-                    "y": 1
-                },
-                {
-                    "x": 3,
-                    "y": 1
+                    "x": 1,
+                    "y": 3
                 }
             ],
             "startStopIndex": 1

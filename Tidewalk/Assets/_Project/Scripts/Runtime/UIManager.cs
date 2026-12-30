@@ -106,6 +106,12 @@ namespace Tidewalk.Runtime
 
         public UIScreen CurrentScreen => _currentScreen;
 
+        /// <summary>
+        /// Optional external gate (e.g. AdMob rewarded ad) for the HUD Hint (?) button.
+        /// Receives the action that grants and displays the hint once unlocked.
+        /// </summary>
+        public static System.Action<System.Action> HintAdHandler { get; set; }
+
         public void Configure(
             GameManager gm, SaveSystem save, AudioManager audio, HapticsManager haptics,
             CanvasGroup menu, CanvasGroup hud, CanvasGroup lvlSel, CanvasGroup worldLvls,
@@ -300,7 +306,13 @@ namespace Tidewalk.Runtime
 
         private void OnHintClicked()
         {
-            gameManager?.RequestHint();
+            if (gameManager == null || gameManager.Model == null || gameManager.Model.HasWon)
+                return;
+
+            if (HintAdHandler != null)
+                HintAdHandler.Invoke(() => gameManager?.RequestHint());
+            else
+                gameManager.RequestHint();
         }
 
         private void OnWinNextClicked()
