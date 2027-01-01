@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Tidewalk</title>
+  <meta name="description" content="Privacy Policy for Tidewalk, a mobile puzzle game by Achyuta Labs." />
+  <style>
+    :root {
+      --bg-top: #eef3f7;
+      --bg-bottom: #e3ecf2;
+      --card: #ffffff;
+      --text: #22293a;
+      --muted: #5b667d;
+      --heading: #1b2238;
+      --accent: #3aa6a8;
+      --accent-soft: #e6f5f5;
+      --border: #d9e2ec;
+      --note-bg: #f6f2f9;
+      --note-border: #b8a3cc;
+      --shadow: 0 12px 36px rgba(34, 41, 58, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-top: #1d233a;
+        --bg-bottom: #142236;
+        --card: #212942;
+        --text: #e4eaf3;
+        --muted: #a6b2c9;
+        --heading: #f5f7fb;
+        --accent: #68d4cf;
+        --accent-soft: rgba(104, 212, 207, 0.14);
+        --border: #323e5e;
+        --note-bg: rgba(164, 138, 196, 0.14);
+        --note-border: #9f86c0;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      line-height: 1.68;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 40px 44px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+      .container {
+        padding: 26px 22px;
+        border-radius: 16px;
+      }
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .meta strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .note {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 20px 0 8px;
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: var(--heading);
+      padding-top: 6px;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: var(--heading);
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul {
+      margin: 10px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover,
+    a:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--heading);
+    }
+
+    .sdk-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+
+    .sdk-card h3 {
+      margin-top: 0;
+    }
+
+    .contact-box {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+
+    .contact-box p {
+      margin: 4px 0;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">Tidewalk</div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <div><strong>Effective Date:</strong> December 30, 2026</div>
+        <div><strong>Last Updated:</strong> December 30, 2026</div>
+        <div><strong>Developer:</strong> Achyuta Labs</div>
+        <div><strong>App Name:</strong> Tidewalk</div>
+        <div><strong>Contact:</strong> [YOUR SUPPORT EMAIL]</div>
+        <div><strong>Website:</strong> [YOUR WEBSITE URL]</div>
+      </div>
+      <!-- Remove this notice box before publishing once placeholders are replaced -->
+      <div class="note">
+        <strong>Note before publishing:</strong> Replace <code>[YOUR SUPPORT EMAIL]</code> and <code>[YOUR WEBSITE URL]</code> (or remove the Website line), then delete this notice box. This template reflects the SDKs and storage currently integrated in Tidewalk; it is not formal legal advice.
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        Achyuta Labs (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) built <strong>Tidewalk</strong> as a free-to-play, ad-supported mobile puzzle game for Android (<code>com.achyutalabs.tidewalk</code>) and iOS (<code>com.tidewalk.game</code>).
+      </p>
+      <p>
+        This Privacy Policy explains what information is processed when you play Tidewalk, why it is processed, which third-party services process it, and what choices and rights you have.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Information We Do Not Collect Directly</h2>
+      <p>
+        Tidewalk does <strong>not</strong> require an account or sign-in, and Achyuta Labs does <strong>not</strong> operate its own user-account servers for the game. We do <strong>not</strong> directly collect or ask for:
+      </p>
+      <ul>
+        <li>Your name, email address, phone number, or mailing address</li>
+        <li>Usernames, passwords, or social logins</li>
+        <li>Payment or credit card information (no in-app purchases are currently integrated)</li>
+        <li>Contacts, camera, microphone, photos, or files</li>
+        <li>Precise GPS location</li>
+        <li>Chat messages or user-generated content</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Information Stored Locally on Your Device</h2>
+      <p>
+        Tidewalk stores the following game data <strong>locally on your device only</strong> (in app storage and preferences) so your progress and settings persist between sessions:
+      </p>
+      <ul>
+        <li>Completed levels, best move counts, best star ratings, and last played level</li>
+        <li>Music volume, sound effects volume, mute state, and haptics preference</li>
+      </ul>
+      <p>
+        This local save file is not uploaded to Achyuta Labs servers. You can delete it at any time via <strong>Settings &rarr; Reset Progress</strong> inside the game (which clears level progress while keeping audio/haptics preferences) or by clearing app storage / uninstalling the app.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Third-Party Services &amp; Automatically Collected Data</h2>
+      <p>
+        To support the free game with ads, manage ad consent, and improve puzzle balance and stability, Tidewalk integrates the following third-party SDKs. These providers may automatically collect certain technical and usage data in accordance with their own privacy policies:
+      </p>
+
+      <div class="sdk-card">
+        <h3>A. Google AdMob &amp; Google User Messaging Platform (UMP)</h3>
+        <p>
+          Used to display interstitial ads (after tutorial levels) and optional rewarded video ads (for unlocking in-game hints), and to collect and manage regional advertising consent (for example, in the EEA, UK, and Switzerland).
+        </p>
+        <p>Data Google AdMob may process includes:</p>
+        <ul>
+          <li>Advertising identifiers (Google Advertising ID on Android; Apple IDFA on iOS if you grant permission via App Tracking Transparency)</li>
+          <li>IP address (which may be used to estimate general/approximate location such as country or city)</li>
+          <li>Device type, operating system version, language, screen size, and network type</li>
+          <li>Ad interaction and performance data (ad requests, impressions, clicks, views, video completion, and errors)</li>
+          <li>Crash and diagnostic information related to ad delivery</li>
+        </ul>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+          <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google Uses Information from Partner Apps</a></li>
+          <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob &amp; Data Disclosures</a></li>
+        </ul>
+      </div>
+
+      <div class="sdk-card">
+        <h3>B. GameAnalytics</h3>
+        <p>
+          Used for anonymized gameplay analytics, level difficulty balancing, stability/error diagnostics, and ad revenue reporting (Impression-Level Revenue Data / ILRD from AdMob on device builds).
+        </p>
+        <p>Data GameAnalytics may process includes:</p>
+        <ul>
+          <li>Randomly generated / SDK-assigned installation and session identifiers</li>
+          <li>Advertising identifiers (Google Advertising ID on Android; IDFA on iOS only if permitted via App Tracking Transparency)</li>
+          <li>Device model, manufacturer, operating system version, app version, CPU/memory/hardware info (if enabled), and approximate country derived from IP address</li>
+          <li>Gameplay events: world/level started, restarted, or completed, move count, par moves, star rating, water-level changes, flood-warning denials, and hint requests</li>
+          <li>Ad lifecycle and impression-level revenue metadata (ad format, placement, SDK version, ad unit ID, mediation adapter name, currency, estimated revenue, and error codes)</li>
+          <li>Error/exception diagnostics and session duration</li>
+        </ul>
+        <ul>
+          <li><a href="https://gameanalytics.com/privacy/" target="_blank" rel="noopener noreferrer">GameAnalytics Privacy Policy</a></li>
+          <li><a href="https://gameanalytics.com/terms/" target="_blank" rel="noopener noreferrer">GameAnalytics Terms of Service</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Legal Bases for Processing (EEA, UK, and Switzerland)</h2>
+      <p>Where GDPR / UK GDPR applies, data processed by our third-party SDKs relies on:</p>
+      <ul>
+        <li><strong>Consent</strong> &mdash; for personalized advertising, tracking, and related identifiers where required (collected via Google UMP consent dialog and, on iOS, Apple&rsquo;s App Tracking Transparency prompt).</li>
+        <li><strong>Legitimate Interests</strong> &mdash; for delivering non-personalized ads, preventing fraud/abuse, measuring ad performance, fixing bugs, and understanding anonymized puzzle progression to improve the game.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Your Privacy Choices &amp; Rights</h2>
+      <p>
+        Depending on where you live (including the EEA, UK, Switzerland, and US states such as California), you may have the right to access, correct, delete, restrict, or object to processing of personal data, or to withdraw consent.
+      </p>
+      <ul>
+        <li><strong>iOS App Tracking Transparency (ATT):</strong> Manage tracking permission anytime in <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking</strong>.</li>
+        <li><strong>Reset or Limit Advertising ID:</strong>
+          <ul>
+            <li><strong>Android:</strong> <strong>Settings &rarr; Privacy &rarr; Ads</strong> (or <strong>Google &rarr; Ads</strong>) to reset or delete your Advertising ID.</li>
+            <li><strong>iOS:</strong> <strong>Settings &rarr; Privacy &amp; Security &rarr; Apple Advertising / Tracking</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Ad Consent:</strong> Where required by law (e.g., EEA/UK), you are prompted via Google&rsquo;s User Messaging Platform consent dialog.</li>
+        <li><strong>Delete Local Game Data:</strong> Use <strong>Settings &rarr; Reset Progress</strong> in Tidewalk, or uninstall the app.</li>
+        <li><strong>Third-Party Data Requests:</strong> Because Achyuta Labs does not store personal profiles on its own servers, requests concerning data held by Google AdMob or GameAnalytics can be submitted via their respective privacy portals linked above, or by contacting us at <strong>[YOUR SUPPORT EMAIL]</strong> and we will assist where applicable.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Children&rsquo;s Privacy</h2>
+      <p>
+        Tidewalk is designed for a general audience and is not directed at children under 13 (or the applicable age of digital consent in your country). We do not knowingly collect personal information directly from children. If you believe a child has provided personal data through a third-party service used by the game, please contact us at <strong>[YOUR SUPPORT EMAIL]</strong> so we can take appropriate steps.
+      </p>
+      <p>
+        <em>If you later distribute Tidewalk in Google Play&rsquo;s Families program or Apple&rsquo;s Kids Category, ad and analytics configurations and this policy must be updated to meet child-directed SDK requirements.</em>
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Data Retention &amp; International Transfers</h2>
+      <ul>
+        <li><strong>Local Save Data:</strong> Kept on your device until you reset progress or uninstall Tidewalk.</li>
+        <li><strong>Third-Party SDK Data:</strong> Retained and processed by Google and GameAnalytics according to their own retention policies and global infrastructure (which may involve transfers outside your country with standard contractual or equivalent safeguards).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Security</h2>
+      <p>
+        We rely on standard platform security protections for local storage and reputable HTTPS-encrypted third-party SDKs (Google AdMob and GameAnalytics). No method of electronic transmission or storage is 100% secure, so we cannot guarantee absolute security.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy as Tidewalk evolves (for example, if we add new features, cloud saves, or SDKs). When we make changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this page and publish the updated version at the same URL.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. Contact Us</h2>
+      <div class="contact-box">
+        <p><strong>Achyuta Labs</strong></p>
+        <p>Email: <a href="mailto:[YOUR SUPPORT EMAIL]">[YOUR SUPPORT EMAIL]</a></p>
+        <p>App: Tidewalk (<code>com.achyutalabs.tidewalk</code> / <code>com.tidewalk.game</code>)</p>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Achyuta Labs. All rights reserved. This page sets no cookies and uses no tracking scripts.
+    </footer>
+  </main>
+</body>
+</html>

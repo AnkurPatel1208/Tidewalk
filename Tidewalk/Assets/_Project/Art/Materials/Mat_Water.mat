@@ -40,12 +40,12 @@ Material:
     m_Colors:
     - _Absorption: {r: 1.35, g: 0.58, b: 0.34, a: 0}
     - _CausticsColor: {r: 0.84, g: 0.98, b: 0.96, a: 0.52}
-    - _DeepColor: {r: 0.20392157, g: 0.4, b: 0.52156866, a: 0.92}
+    - _DeepColor: {r: 0.12941177, g: 0.25882354, b: 0.35686275, a: 0.92}
     - _FoamColor: {r: 0.96, g: 0.99, b: 1, a: 0.95}
-    - _ScatterColor: {r: 0.3275294, g: 0.86729413, b: 0.86164707, a: 0.8128}
-    - _ShallowColor: {r: 0.45490196, g: 0.8156863, b: 0.80784315, a: 0.74}
-    - _SkyReflectColor: {r: 0.9607843, g: 0.8, b: 0.84705883, a: 1}
-    - _SkyTopColor: {r: 0.56078434, g: 0.45490196, b: 0.6509804, a: 1}
+    - _ScatterColor: {r: 0.22305883, g: 0.76564705, b: 0.7543529, a: 0.8128}
+    - _ShallowColor: {r: 0.30980393, g: 0.6745098, b: 0.65882355, a: 0.74}
+    - _SkyReflectColor: {r: 0.8509804, g: 0.56078434, b: 0.4509804, a: 1}
+    - _SkyTopColor: {r: 0.24705882, g: 0.21960784, b: 0.3882353, a: 1}
     - _SpecularColor: {r: 1, g: 0.95, b: 0.88, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
